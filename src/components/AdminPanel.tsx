@@ -46,7 +46,7 @@ const AdminPanel = () => {
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Maintenance Banner */}
       <div className="bg-amber-500/20 border border-amber-500/50 rounded-xl p-4 flex items-start gap-3">
-        <AlertCircle className="w-6 h-6 text-amber-300 flex-shrink-0 mt-1" />
+        <AlertCircle className="w-6 h-6 text-amber-300 shrink-0 mt-1" />
         <div className="text-amber-100">
           <h3 className="font-semibold mb-1">Maintenance</h3>
           <p className="text-sm">Trigger a rebuild of the translation engine. The server checks for updates and only rebuilds if changes are detected.</p>
@@ -54,7 +54,7 @@ const AdminPanel = () => {
       </div>
 
       {/* Rebuild Control */}
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 shadow-xl">
+      <div className="bg-white/10 backdrop-blur-xs rounded-xl p-6 shadow-xl">
         <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-2">
           <RefreshCw className="w-6 h-6" />
           Rebuild Translation Engine
@@ -110,7 +110,7 @@ const AdminPanel = () => {
 
       {/* Build Logs */}
       {logs.length > 0 && (
-        <div className="bg-black/50 backdrop-blur-sm rounded-xl p-6 shadow-xl">
+        <div className="bg-black/50 backdrop-blur-xs rounded-xl p-6 shadow-xl">
           <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
             <Terminal className="w-5 h-5" />
             Build Logs
@@ -126,7 +126,7 @@ const AdminPanel = () => {
       )}
 
       {/* Instructions */}
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 shadow-xl">
+      <div className="bg-white/10 backdrop-blur-xs rounded-xl p-6 shadow-xl">
         <h3 className="text-xl font-semibold text-white mb-3">Instructions</h3>
         <div className="text-purple-200 space-y-2 text-sm">
           <p>1. Click "Rebuild" to start the process</p>

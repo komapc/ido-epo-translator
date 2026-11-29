@@ -270,7 +270,7 @@ const TextTranslator = ({ direction, languageBar }: TextTranslatorProps) => {
                 onClick={() => chooseMode(value)}
                 title={off ? 'Apertium covers Ido ↔ Esperanto only' : undefined}
                 className={`px-3 py-1 rounded-md transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
-                  effMode === value ? 'bg-white/25 text-white font-medium shadow-sm' : 'text-white/70 hover:text-white hover:bg-white/10'
+                  effMode === value ? 'bg-white/25 text-white font-medium shadow-xs' : 'text-white/70 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {name}
@@ -322,7 +322,7 @@ const TextTranslator = ({ direction, languageBar }: TextTranslatorProps) => {
 
     <div className="grid md:grid-cols-2 gap-4">
       {/* Input Panel */}
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-5 shadow-xl">
+      <div className="bg-white/10 backdrop-blur-xs rounded-xl p-4 sm:p-5 shadow-xl">
         <div className="flex justify-between items-center mb-2 min-h-8">
           <h2 className={label}>{LANG_NAME[srcLang]}</h2>
           <button
@@ -350,7 +350,7 @@ const TextTranslator = ({ direction, languageBar }: TextTranslatorProps) => {
             }
           }}
           placeholder={`Enter ${LANG_NAME[srcLang]} text here...`}
-          className="w-full h-36 sm:h-64 p-4 bg-white/5 border border-white/20 rounded-lg text-white text-[15px] leading-7 placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none"
+          className="w-full h-36 sm:h-64 p-4 bg-white/5 border border-white/20 rounded-lg text-white text-[15px] leading-7 placeholder-white/50 focus:outline-hidden focus:ring-2 focus:ring-purple-400 resize-none"
           data-gramm="false"
           aria-label="Input text to translate"
         />
@@ -436,7 +436,7 @@ const TextTranslator = ({ direction, languageBar }: TextTranslatorProps) => {
       </div>
 
       {/* Output Panel */}
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-5 shadow-xl">
+      <div className="bg-white/10 backdrop-blur-xs rounded-xl p-4 sm:p-5 shadow-xl">
         <div className="flex justify-between items-center mb-2 min-h-8">
           <div className="flex items-center gap-3">
             <h2 className={label}>
@@ -499,24 +499,24 @@ const TextTranslator = ({ direction, languageBar }: TextTranslatorProps) => {
                 type="checkbox"
                 checked={!useColorMode}
                 onChange={(e) => setUseColorMode(!e.target.checked)}
-                className="w-4 h-4 rounded border-white/20 bg-white/10 text-purple-600 focus:ring-2 focus:ring-purple-500"
+                className="w-4 h-4 rounded-sm border-white/20 bg-white/10 text-purple-600 focus:ring-2 focus:ring-purple-500"
                 aria-label="Toggle symbol display mode"
               />
               Show symbols (*@)
             </label>
             <div className="ml-auto flex items-center gap-3 text-xs text-white/70 whitespace-nowrap">
               <span className="flex items-center gap-1">
-                <span className="w-3 h-3 bg-red-400 rounded"></span>
+                <span className="w-3 h-3 bg-red-400 rounded-sm"></span>
                 Unknown
               </span>
               <span className="flex items-center gap-1">
-                <span className="w-3 h-3 bg-orange-400 rounded"></span>
+                <span className="w-3 h-3 bg-orange-400 rounded-sm"></span>
                 Generation error
               </span>
             </div>
           </div>
         )}
-        <div className="w-full min-h-[9rem] sm:h-64 p-4 bg-white/5 border border-white/20 rounded-lg text-white overflow-y-auto whitespace-normal break-normal font-sans leading-7 text-[15px]" data-gramm="false">
+        <div className="w-full min-h-36 sm:h-64 p-4 bg-white/5 border border-white/20 rounded-lg text-white overflow-y-auto whitespace-normal break-normal font-sans leading-7 text-[15px]" data-gramm="false">
           {outputText ? (
             outputEngine === 'neural'
               ? <p className="whitespace-pre-wrap">{outputText}</p>
