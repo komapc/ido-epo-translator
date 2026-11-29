@@ -31,7 +31,7 @@ const HistoryPanel = ({ entries, onRestore, onRemove, onClear }: HistoryPanelPro
     if (entries.length === 0) return null
 
     return (
-        <div className="bg-white/10 backdrop-blur-sm rounded-xl shadow-xl mt-4">
+        <div className="bg-white/10 backdrop-blur-xs rounded-xl shadow-xl mt-4">
             <button
                 onClick={() => setExpanded(v => !v)}
                 className="w-full flex items-center justify-between p-4 text-white hover:bg-white/5 rounded-xl transition-colors"

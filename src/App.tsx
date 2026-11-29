@@ -49,7 +49,7 @@ const App = () => {
     <select
       value={partner}
       onChange={(e) => choosePartner(e.target.value as Partner)}
-      className="bg-transparent text-white font-medium rounded-md px-2 py-1 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-purple-400 cursor-pointer"
+      className="bg-transparent text-white font-medium rounded-md px-2 py-1 hover:bg-white/10 focus:outline-hidden focus:ring-2 focus:ring-purple-400 cursor-pointer"
       aria-label={idoFirst ? 'Target language' : 'Source language'}
     >
       {PARTNERS.map((p) => (
@@ -64,7 +64,7 @@ const App = () => {
   const navLink = 'flex items-center gap-1.5 px-2.5 py-1 text-white/75 text-sm hover:text-white hover:bg-white/10 rounded-md transition-colors'
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#1f3f7a] via-[#1f3f7a] to-[#1f7a3a]">
+    <div className="min-h-screen flex flex-col bg-linear-to-br from-[#1f3f7a] via-[#1f3f7a] to-[#1f7a3a]">
       <div className="container mx-auto px-4 py-4 sm:py-6 flex-1">
         {/* Top bar: only what helps while translating; everything else is in the footer */}
         <nav className="flex justify-end gap-1 mb-2 sm:mb-3" aria-label="Site">

@@ -25,7 +25,7 @@ function Words({ tokens, highlight }: { tokens: Token[]; highlight: boolean }) {
       {tokens.map((t, i) => {
         const cls = [
           t.unknown ? 'text-red-400 font-semibold' : t.genError ? 'text-orange-400 font-semibold' : '',
-          highlight && t.differs ? 'bg-amber-300/25 rounded px-0.5 -mx-0.5' : '',
+          highlight && t.differs ? 'bg-amber-300/25 rounded-sm px-0.5 -mx-0.5' : '',
         ].join(' ').trim()
         return (
           <span key={i}>
@@ -47,7 +47,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
         setDone(true)
         setTimeout(() => setDone(false), 2000)
       }}
-      className="p-1 rounded hover:bg-white/15 transition-all"
+      className="p-1 rounded-sm hover:bg-white/15 transition-all"
       aria-label={`Copy the ${label} translation`}
       title={`Copy the ${label} translation`}
     >
@@ -74,10 +74,10 @@ const CompareView = ({ apertium, neural, apertiumPending, neuralPending, neuralU
 
   const header = (
     <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-      <span className={`px-2 py-0.5 rounded font-semibold ${TAG.apertium}`}>A</span>
+      <span className={`px-2 py-0.5 rounded-sm font-semibold ${TAG.apertium}`}>A</span>
       <span className="text-white/80 -ml-2">Apertium</span>
       {apertium && <CopyButton text={apertium.replace(/[*@]/g, '')} label="Apertium" />}
-      <span className={`px-2 py-0.5 rounded font-semibold ${TAG.neural}`}>N</span>
+      <span className={`px-2 py-0.5 rounded-sm font-semibold ${TAG.neural}`}>N</span>
       <span className="text-white/80 -ml-2">Neural β</span>
       {neural && <CopyButton text={neural} label="neural" />}
       {pairs && (
@@ -86,7 +86,7 @@ const CompareView = ({ apertium, neural, apertiumPending, neuralPending, neuralU
             type="checkbox"
             checked={highlight}
             onChange={(e) => setHighlight(e.target.checked)}
-            className="w-4 h-4 rounded border-white/20 bg-white/10 text-purple-600"
+            className="w-4 h-4 rounded-sm border-white/20 bg-white/10 text-purple-600"
           />
           <span>
             Highlight differences
@@ -108,7 +108,7 @@ const CompareView = ({ apertium, neural, apertiumPending, neuralPending, neuralU
     else body = <span className="text-purple-300/50">Translation will appear here...</span>
     return (
       <div className="flex gap-2 mb-3">
-        <span className={`h-fit px-1.5 rounded text-xs font-semibold ${TAG[side]}`}>{side === 'apertium' ? 'A' : 'N'}</span>
+        <span className={`h-fit px-1.5 rounded-sm text-xs font-semibold ${TAG[side]}`}>{side === 'apertium' ? 'A' : 'N'}</span>
         <div className="flex-1">{body}</div>
       </div>
     )
@@ -122,11 +122,11 @@ const CompareView = ({ apertium, neural, apertiumPending, neuralPending, neuralU
           pairs.map(([a, b], i) => (
             <div key={i} className="mb-3 last:mb-0 pb-3 last:pb-0 border-b last:border-b-0 border-white/10">
               <div className="flex gap-2">
-                <span className={`h-fit mt-1 px-1.5 rounded text-xs font-semibold ${TAG.apertium}`}>A</span>
+                <span className={`h-fit mt-1 px-1.5 rounded-sm text-xs font-semibold ${TAG.apertium}`}>A</span>
                 <div className="flex-1"><Words tokens={a} highlight={highlight} /></div>
               </div>
               <div className="flex gap-2 mt-1">
-                <span className={`h-fit mt-1 px-1.5 rounded text-xs font-semibold ${TAG.neural}`}>N</span>
+                <span className={`h-fit mt-1 px-1.5 rounded-sm text-xs font-semibold ${TAG.neural}`}>N</span>
                 <div className="flex-1"><Words tokens={b} highlight={highlight} /></div>
               </div>
             </div>

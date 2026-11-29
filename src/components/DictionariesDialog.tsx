@@ -490,7 +490,7 @@ const DictionariesDialog = ({ isOpen, onClose }: DictionariesDialogProps) => {
                                                     </div>
                                                 )}
                                                 {status.buildLog && (
-                                                    <pre className="text-xs text-gray-300 bg-black/30 rounded p-3 overflow-x-auto whitespace-pre-wrap">
+                                                    <pre className="text-xs text-gray-300 bg-black/30 rounded-sm p-3 overflow-x-auto whitespace-pre-wrap">
                                                         {status.buildLog}
                                                     </pre>
                                                 )}
