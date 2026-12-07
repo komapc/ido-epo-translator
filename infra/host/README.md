@@ -12,7 +12,7 @@ issue a certificate. Nothing in this directory is tied to one cloud.
 | `issue-cert.sh` | After DNS points here: Let's Encrypt cert (webroot) + switch nginx to the TLS config |
 | `systemd/*.service` | `apy-server` (APy on 127.0.0.1:2737) and `webhook-server` (127.0.0.1:8081), both run as the `apertium` user |
 | `apy-requirements.txt` | Pinned Python deps for APy |
-| `gcp/create-vm.sh` | e2-micro + static IP + 80/443 firewall rule (current home, project `daatan`, us-central1, free tier) |
+| `gcp/create-vm.sh` | e2-micro + static IP + 80/443 firewall rule (current home, project `ido-translator`, us-central1, free tier) |
 | `aws/create-vm.sh` | t3.micro + Elastic IP + security group (the pre-2026-11 home, eu-west-1) |
 
 nginx configs live in `../nginx/`. `apy-lipu-dev.bootstrap.conf` serves plain HTTP

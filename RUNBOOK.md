@@ -18,12 +18,13 @@ curl https://tradukilo.lipu.dev/api/versions
 
 ## Server access
 
-The translation server is whatever `apy.lipu.dev` points at. Since 2026-11-10 that is a GCP
-e2-micro VM: project `daatan`, instance `ido-translator`, zone `us-central1-a`, static IP
-`35.208.163.193`. To rebuild it on any host or cloud, see [`infra/host/README.md`](infra/host/README.md).
+The translation server is whatever `apy.lipu.dev` points at. Since 2026-12-07 that is a GCP
+e2-micro VM: project `ido-translator`, instance `ido-translator`, zone
+`us-central1-a`, static IP `35.208.223.18`. (2026-11-10 to 12-07 it ran in Daatan's project
+`daatan`, IP `35.208.163.193`.) To rebuild it on any host or cloud, see [`infra/host/README.md`](infra/host/README.md).
 
 ```bash
-gcloud --project daatan compute ssh ido-translator --zone us-central1-a
+gcloud --project ido-translator compute ssh ido-translator --zone us-central1-a --tunnel-through-iap
 ```
 
 Services run as the `apertium` user. Key services:
@@ -189,7 +190,8 @@ Don't run `rebuild.sh` with `sudo` by hand; trigger it through the worker (`POST
 ### SSH to the server fails
 
 `gcloud compute ssh` pushes your key into the project metadata, so it needs a `gcloud` login with
-access to project `daatan`. If direct SSH is blocked, add `--tunnel-through-iap`. The IP is static,
+access to project `ido-translator`. Port 22 is open only to IAP (`35.235.240.0/20`), so always pass
+`--tunnel-through-iap`. The IP is static,
 so stopping and starting the VM is safe.
 
 ### Pages deployment doesn't update the live site
