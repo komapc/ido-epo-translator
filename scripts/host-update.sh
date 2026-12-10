@@ -11,7 +11,7 @@
 #   HOST_SSH="ssh ubuntu@my-host" ./scripts/host-update.sh ido
 set -euo pipefail
 
-HOST_SSH="${HOST_SSH:-gcloud --project daatan compute ssh ido-translator --zone us-central1-a --quiet --command}"
+HOST_SSH="${HOST_SSH:-gcloud --project ido-translator compute ssh ido-translator --zone us-central1-a --tunnel-through-iap --quiet --command}"
 REPO="${1:-}"
 case "$REPO" in
   ido|epo|bilingual) REPOS="$REPO" ;;
